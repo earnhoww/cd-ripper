@@ -34,6 +34,14 @@ dotnet run --project src/CdRip.Diagnostics -- toc D:
 dotnet run --project src/CdRip.Diagnostics -- rip D: C:\YourExistingDestination
 ```
 
+Optional live metadata check (requires internet, reads no CD):
+
+```powershell
+dotnet run --project tests/CdRip.Tests -- --live-metadata
+```
+
+This checks a known example Disc ID, TOC fallback and release details against MusicBrainz. It is excluded from the normal offline test run.
+
 The standalone `diagnostics/CdRip.Diagnostics.exe` in the portable folder accepts the same arguments. It rips with manual track names and no metadata requests. Ctrl+C cancels. See [the engine decision](docs/engine-decision.md) for exit codes and integration details.
 
 ## Audio behavior and limits

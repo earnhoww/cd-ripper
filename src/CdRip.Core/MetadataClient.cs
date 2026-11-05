@@ -16,7 +16,10 @@ public sealed record ReleaseChoice(string Id, string Title, string Artist, strin
 public sealed class MetadataClient(HttpClient http)
 {
     public const string UserAgent = "AccountFreeCdRip/0.1.0 (+https://github.com/earnhoww/cd-ripper)";
-    private const string Includes = "recordings+artist-credits+labels+release-groups+discids";
+    // The discid resource includes medium disc IDs automatically and rejects an explicit
+    // discids include. Release lookups need it to identify the matching medium.
+    private const string DiscIncludes = "recordings+artist-credits+labels+release-groups";
+    private const string ReleaseIncludes = DiscIncludes + "+discids";
     private static readonly SemaphoreSlim Gate = new(1, 1);
     private static long lastRequest;
     private readonly Dictionary<string, byte[]?> cache = new(StringComparer.Ordinal);
@@ -30,13 +33,13 @@ public sealed class MetadataClient(HttpClient http)
 
     public async Task<IReadOnlyList<ReleaseChoice>> LookupAsync(DiscLayout disc, CancellationToken token)
     {
-        byte[]? exact = await GetAsync($"https://musicbrainz.org/ws/2/discid/{Uri.EscapeDataString(disc.DiscId)}?inc={Includes}&cdstubs=no&fmt=json", true, token);
+        byte[]? exact = await GetAsync($"https://musicbrainz.org/ws/2/discid/{Uri.EscapeDataString(disc.DiscId)}?inc={DiscIncludes}&cdstubs=no&fmt=json", true, token);
         if (exact is not null)
         {
             var choices = ParseDiscResponse(exact, disc, false);
             if (choices.Count > 0) return choices;
         }
-        byte[]? fuzzy = await GetAsync($"https://musicbrainz.org/ws/2/discid/-?toc={Uri.EscapeDataString(disc.Toc)}&inc={Includes}&cdstubs=no&fmt=json", true, token);
+        byte[]? fuzzy = await GetAsync($"https://musicbrainz.org/ws/2/discid/-?toc={Uri.EscapeDataString(disc.Toc)}&inc={DiscIncludes}&cdstubs=no&fmt=json", true, token);
         return fuzzy is null ? [] : ParseDiscResponse(fuzzy, disc, true);
     }
 
@@ -56,7 +59,7 @@ public sealed class MetadataClient(HttpClient http)
     public async Task<IReadOnlyList<ReleaseChoice>> ReleaseAsync(string id, DiscLayout disc, CancellationToken token)
     {
         if (!Guid.TryParse(id, out _)) throw new InvalidDataException("Invalid MusicBrainz release identifier.");
-        byte[]? bytes = await GetAsync($"https://musicbrainz.org/ws/2/release/{id}?inc={Includes}&fmt=json", true, token);
+        byte[]? bytes = await GetAsync($"https://musicbrainz.org/ws/2/release/{id}?inc={ReleaseIncludes}&fmt=json", true, token);
         if (bytes is null) return [];
         using var doc = JsonDocument.Parse(bytes);
         return MapRelease(doc.RootElement, disc, true, true);

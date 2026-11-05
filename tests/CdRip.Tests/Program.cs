@@ -9,6 +9,32 @@ using CUETools.Codecs;
 using CUETools.Ripper.SCSI;
 using System.Reflection;
 
+// Explicit opt-in: exercise production requests against MusicBrainz without a drive.
+// Keep ordinary CI tests deterministic and offline.
+if (args is ["--live-metadata"])
+{
+    using var http = MetadataClient.CreateHttpClient();
+    using var timeout = new CancellationTokenSource(TimeSpan.FromMinutes(2));
+    var client = new MetadataClient(http);
+    var toc = new CDImageLayout("0 22617 41737 58167 71952 91225 104502 115230 132015 143782 159720 174447 267107");
+    var disc = new DiscLayout(toc.MusicBrainzId, toc.MusicBrainzTOC, (int)toc.Leadout,
+        Enumerable.Range(1, toc.TrackCount).Select(i => new DiscTrack(i, (int)toc[i].Start, (int)toc[i].Length)).ToArray());
+    try
+    {
+        var exact = await client.LookupAsync(disc, timeout.Token);
+        True(exact.Count > 0);
+        Console.WriteLine($"PASS Live Disc ID lookup: {exact.Count} matching editions.");
+        var fuzzy = await client.LookupAsync(disc with { DiscId = new string('A', 27) + "-" }, timeout.Token);
+        True(fuzzy.Count > 0);
+        Console.WriteLine($"PASS Live TOC fallback: {fuzzy.Count} matching editions.");
+        var release = await client.ReleaseAsync(exact[0].Id, disc, timeout.Token);
+        True(release.Count > 0);
+        Console.WriteLine("PASS Live release details: matching medium and track list received.");
+        return 0;
+    }
+    catch (Exception ex) { Console.Error.WriteLine("FAIL Live metadata: " + ex.Message); return 1; }
+}
+
 int failures = 0;
 await Test("Real adapter constructs its reader before drive initialization", () =>
 {
@@ -239,7 +265,25 @@ await Test("404 performs labelled TOC fallback and artwork 404 is unavailable", 
     var result = await client.LookupAsync(Fixture.Disc with { DiscId = "unknown" }, default);
     Equal(2, result.Count); True(result.All(c => c.Match.StartsWith("Approximate")));
     True(handler.Urls[1].Contains("discid/-?toc="));
+    True(handler.Urls.Take(2).All(url => !QueryIncludes(url).Contains("discids")));
     True(await client.ArtworkAsync("11111111-1111-1111-1111-111111111111", default) is null);
+});
+await Test("Disc ID and release lookups use resource-specific include options", async () =>
+{
+    using var fixture = JsonDocument.Parse(Fixture.MetadataJson);
+    var handler = new StubHttp(
+        new HttpResponseMessage(HttpStatusCode.OK) { Content = new ByteArrayContent(Fixture.MetadataJson) },
+        new HttpResponseMessage(HttpStatusCode.OK) { Content = new StringContent(fixture.RootElement.GetProperty("releases")[0].GetRawText()) });
+    using var http = new HttpClient(handler);
+    var client = new MetadataClient(http);
+    var exact = await client.LookupAsync(Fixture.Disc, default);
+    Equal(2, exact.Count);
+    True(!QueryIncludes(handler.Urls[0]).Contains("discids"));
+    var release = await client.ReleaseAsync(exact[0].Id, Fixture.Disc, default);
+    Equal(1, release.Count); Equal(2, release[0].Album!.DiscNumber);
+    True(QueryIncludes(handler.Urls[1]).Contains("discids"));
+    foreach (var url in handler.Urls)
+        True(new[] { "recordings", "artist-credits", "labels", "release-groups" }.All(include => QueryIncludes(url).Contains(include)));
 });
 await Test("HTTP service failure has bounded retries, not a false no-match", async () =>
 {
@@ -273,6 +317,11 @@ static void True(bool value) { if (!value) throw new Exception("Expected true.")
 static void Equal<T>(T expected, T actual, string? detail = null)
 { if (!EqualityComparer<T>.Default.Equals(expected, actual)) throw new Exception($"Expected {expected}; got {actual}. {detail}"); }
 static void Throws(Action action) { try { action(); } catch { return; } throw new Exception("Expected an exception."); }
+static string[] QueryIncludes(string url)
+{
+    string value = new Uri(url).Query.TrimStart('?').Split('&').Single(part => part.StartsWith("inc=", StringComparison.Ordinal))[4..];
+    return Uri.UnescapeDataString(value.Replace('+', ' ')).Split(' ');
+}
 
 internal static class Fixture
 {
