@@ -15,3 +15,6 @@ jobs:
         with:
           name: CdRip-win-x64
           path: .artifacts/*.zip
+          # The ZIPs are inside the dot-prefixed .artifacts directory.
+          include-hidden-files: true
+          if-no-files-found: error
