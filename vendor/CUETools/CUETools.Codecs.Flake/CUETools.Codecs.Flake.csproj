@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>CUETools.Codecs.Flake</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CUETools.Codecs/CUETools.Codecs.csproj" />
+  </ItemGroup>
+</Project>

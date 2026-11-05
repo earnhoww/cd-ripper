@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>Bwg.Scsi</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Bwg.Logging/Bwg.Logging.csproj" />
+  </ItemGroup>
+</Project>

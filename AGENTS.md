@@ -5,6 +5,9 @@ The normal workflow is:
 
 **Insert CD → retrieve album information → review → choose destination → rip.**
 
+# Setup
+- If possible try to recreate everything using docker-compose so that it is easy to run across device without any dependencies.
+
 # Sub-agents
 
 - For code-review tasks, delegate to `code_reviewer`, defined in `.codex/agents/code_reviewer.toml`.

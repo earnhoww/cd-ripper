@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>CUETools.Ripper</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CUETools.CDImage/CUETools.CDImage.csproj" />
+    <ProjectReference Include="../CUETools.Codecs/CUETools.Codecs.csproj" />
+  </ItemGroup>
+</Project>

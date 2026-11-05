@@ -1,0 +1,21 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CdRip.Core/CdRip.Core.csproj" />
+    <Project Path="src/CdRip.Desktop/CdRip.Desktop.csproj" />
+    <Project Path="src/CdRip.Diagnostics/CdRip.Diagnostics.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CdRip.Tests/CdRip.Tests.csproj" />
+    <Project Path="tests/CdRip.UiTests/CdRip.UiTests.csproj" />
+  </Folder>
+  <Folder Name="/vendor/" />
+  <Folder Name="/vendor/CUETools/">
+    <Project Path="vendor/CUETools/Bwg.Logging/Bwg.Logging.csproj" />
+    <Project Path="vendor/CUETools/Bwg.Scsi/Bwg.Scsi.csproj" />
+    <Project Path="vendor/CUETools/CUETools.CDImage/CUETools.CDImage.csproj" />
+    <Project Path="vendor/CUETools/CUETools.Codecs.Flake/CUETools.Codecs.Flake.csproj" />
+    <Project Path="vendor/CUETools/CUETools.Codecs/CUETools.Codecs.csproj" />
+    <Project Path="vendor/CUETools/CUETools.Ripper.SCSI/CUETools.Ripper.SCSI.csproj" />
+    <Project Path="vendor/CUETools/CUETools.Ripper/CUETools.Ripper.csproj" />
+  </Folder>
+</Solution>

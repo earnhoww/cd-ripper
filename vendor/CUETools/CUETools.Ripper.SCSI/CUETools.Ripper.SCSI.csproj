@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><RootNamespace>CUETools.Ripper.SCSI</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CUETools.CDImage/CUETools.CDImage.csproj" />
+    <ProjectReference Include="../CUETools.Codecs/CUETools.Codecs.csproj" />
+    <ProjectReference Include="../CUETools.Ripper/CUETools.Ripper.csproj" />
+    <ProjectReference Include="../Bwg.Logging/Bwg.Logging.csproj" />
+    <ProjectReference Include="../Bwg.Scsi/Bwg.Scsi.csproj" />
+  </ItemGroup>
+</Project>

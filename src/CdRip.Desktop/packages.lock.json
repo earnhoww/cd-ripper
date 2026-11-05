@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net10.0-windows7.0": {
+      "Newtonsoft.Json": {
+        "type": "Transitive",
+        "resolved": "13.0.3",
+        "contentHash": "HrC5BXdl00IP9zeV+0Z848QWPAoCr9P3bDEZguI+gkLcBKAOxix/tLEAAHC+UvDNPv4a2d18lOReHMOagPa+zQ=="
+      },
+      "TagLibSharp": {
+        "type": "Transitive",
+        "resolved": "2.3.0",
+        "contentHash": "Qo4z6ZjnIfbR3Us1Za5M2vQ97OWZPmODvVmepxZ8XW0UIVLGdO2T63/N3b23kCcyiwuIe0TQvMEQG8wUCCD1mA=="
+      },
+      "bwg.logging": {
+        "type": "Project"
+      },
+      "bwg.scsi": {
+        "type": "Project",
+        "dependencies": {
+          "Bwg.Logging": "[2.2.6, )"
+        }
+      },
+      "cdrip.core": {
+        "type": "Project",
+        "dependencies": {
+          "CUETools.Codecs.Flake": "[2.2.6, )",
+          "CUETools.Ripper.SCSI": "[2.2.6, )",
+          "TagLibSharp": "[2.3.0, )"
+        }
+      },
+      "cuetools.cdimage": {
+        "type": "Project"
+      },
+      "cuetools.codecs": {
+        "type": "Project",
+        "dependencies": {
+          "Newtonsoft.Json": "[13.0.3, )"
+        }
+      },
+      "cuetools.codecs.flake": {
+        "type": "Project",
+        "dependencies": {
+          "CUETools.Codecs": "[2.2.6, )"
+        }
+      },
+      "cuetools.ripper": {
+        "type": "Project",
+        "dependencies": {
+          "CUETools.CDImage": "[2.2.6, )",
+          "CUETools.Codecs": "[2.2.6, )"
+        }
+      },
+      "cuetools.ripper.scsi": {
+        "type": "Project",
+        "dependencies": {
+          "Bwg.Logging": "[2.2.6, )",
+          "Bwg.Scsi": "[2.2.6, )",
+          "CUETools.CDImage": "[2.2.6, )",
+          "CUETools.Codecs": "[2.2.6, )",
+          "CUETools.Ripper": "[2.2.6, )"
+        }
+      }
+    },
+    "net10.0-windows7.0/win-x64": {}
+  }
+}

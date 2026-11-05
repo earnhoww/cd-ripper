@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <Version>2.2.6</Version>
+    <NoWarn>$(NoWarn);CS0168;CS0169;CS0219;CS0649;CS8981;SYSLIB0021;SYSLIB0051</NoWarn>
+  </PropertyGroup>
+</Project>

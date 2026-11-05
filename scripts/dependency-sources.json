@@ -1,0 +1,12 @@
+[
+  {
+    "file": "taglibsharp-2.3.0-source.zip",
+    "url": "https://codeload.github.com/mono/taglib-sharp/zip/b5ae84f2e84087bf160bb0471420200dd2b5d809",
+    "sha256": "AB6FAB7E22C7423E428F591D7525A38CA283D217A49F9772EB9A29CD682C175D"
+  },
+  {
+    "file": "newtonsoft-json-13.0.3-source.zip",
+    "url": "https://codeload.github.com/JamesNK/Newtonsoft.Json/zip/0a2e291c0d9c0c7675d445703e51750363a549ef",
+    "sha256": "656175D0F76CF0DE4CFE647A4C8EFD27B18A1C9D1B861F912545311B1E26A01C"
+  }
+]

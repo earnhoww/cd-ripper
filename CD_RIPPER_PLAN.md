@@ -148,7 +148,14 @@ Checked November 4, 2026. Recheck dependency releases and service terms during i
 
 ## Progress
 
-- [ ] Milestone 1: hardware/engine diagnostic and decision
+- [x] Milestone 1: diagnostic and engine decision prepared; physical-drive validation pending
 - [ ] Milestone 2: first real tagged album rip
-- [ ] Milestone 3: fallback paths and robust output handling
-- [ ] Milestone 4: portable build and documentation
+- [x] Milestone 3: fallback paths and robust output handling implemented and fixture-tested
+- [x] Milestone 4: portable build, source/licence materials and documentation prepared
+
+### Implementation notes — November 5, 2026
+
+- Milestone 1: `src/CdRip.Diagnostics` reads TOC/Disc ID and runs the actual extraction/tagging pipeline without metadata services. The diagnostic reports **No optical drives found** in this environment. `docs/engine-decision.md` records commands, pinned dependencies/licences and the decision to use CUETools' reusable reader/Flake components instead of its console executable. Physical drive permissions, real errors, track boundaries and secure-read behavior remain unverified.
+- Milestone 2: WPF desktop implementation is built: drive refresh, MusicBrainz lookup/TOC fallback, edition/medium picker, editable album/track information, front artwork, destination selection, real FLAC extraction, tagging/integrity validation, progress/cancellation and results. **No real album has been ripped here**, so this milestone remains unchecked. Next: run the diagnostic and GUI with the owner's CD, then inspect output in an independent player.
+- Milestone 3: text search, manual/offline editing, local JPEG/PNG, same-disc edit preservation, Unicode names/tags, collision-safe staging, completed-track retention, disc identity checks and recoverable finalization errors are implemented. Twenty core checks pass with saved HTTP fixtures and synthetic PCM using the real FLAC codec/tagger; two WPF checks pass without optical or network I/O. Review found and resolved pre-open reader configuration, stale later-track error flags and cleanup/log recovery defects. Physical removal/cancellation and damaged-disc acceptance remain pending.
+- Milestone 4: build/test/portable-packaging scripts, Windows CI, dependency locks, licence texts, corresponding-source packaging, README and hardware checklist are implemented. Self-contained desktop and diagnostic publish successfully. The portable archive and source archive pass CRC validation; every listed SHA-256 checksum matches. The packaged desktop starts and closes normally (exit 0); packaged diagnostic exit codes are 2 for no drive and 1 for a nonexistent drive, with a readable Windows error. See `docs/validation.md`. A clean Windows machine without .NET remains a manual acceptance check.

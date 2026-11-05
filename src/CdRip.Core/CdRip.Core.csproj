@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../vendor/CUETools/CUETools.Ripper.SCSI/CUETools.Ripper.SCSI.csproj" />
+    <ProjectReference Include="../../vendor/CUETools/CUETools.Codecs.Flake/CUETools.Codecs.Flake.csproj" />
+    <PackageReference Include="TagLibSharp" Version="2.3.0" />
+  </ItemGroup>
+</Project>
